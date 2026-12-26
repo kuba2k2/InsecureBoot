@@ -106,8 +106,12 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable
 	EFI_STATUS Status = EFI_SUCCESS;
 	InitializeLib(ImageHandle, SystemTable);
 
-	Print(L"Press Vol+/Esc/Del/F10 to enter setup\r\n");
 	EFI_INPUT_KEY Key;
+	do {
+		Status = gST->ConIn->ReadKeyStroke(gST->ConIn, &Key);
+	} while (!EFI_ERROR(Status));
+
+	Print(L"Press Vol+/Esc/Del/F10 to enter setup...\r\n");
 	for (UINTN i = 0; i < 1000; i += 10) {
 		gBS->Stall(10 * 1000);
 		Status = gST->ConIn->ReadKeyStroke(gST->ConIn, &Key);
