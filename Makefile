@@ -3,7 +3,7 @@ CFLAGS=\
 	-DGNU_EFI_USE_MS_ABI=1 \
 	-fpic -fshort-wchar -ffreestanding \
 	-fno-stack-protector -fno-stack-check -maccumulate-outgoing-args \
-	-Wall -m64 -mno-red-zone
+	-Wall -m64 -mno-red-zone -march=x86-64 -mtune=generic
 
 LDFLAGS=\
 	-Bsymbolic -shared -nostdlib \
