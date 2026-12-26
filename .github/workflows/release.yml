@@ -1,0 +1,45 @@
+name: Release
+on:
+  workflow_dispatch:
+
+jobs:
+  version:
+    name: Get version numbers
+    uses: kuba2k2/kuba2k2/.github/workflows/version.yml@master
+
+  build-make:
+    name: make
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: Install tools
+        run: |
+          sudo apt install sbsigntool efitools
+      - name: Build Make project
+        run: |
+          make
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: make-build
+          path: |
+            insecbt.efi
+            insecbt.crt
+            insecbt.key
+            insecbt-cert.esl
+            insecbt-hash.esl
+
+  gh-release:
+    name: Publish GitHub release
+    needs:
+      - version
+      - build-make
+    uses: kuba2k2/kuba2k2/.github/workflows/gh-release.yml@master
+    permissions:
+      contents: write
+    with:
+      artifact: make-build
+      name: v${{ needs.version.outputs.git-long }}
