@@ -260,3 +260,5 @@ $RECYCLE.BIN/
 *.qcow2
 *.efi
 *.esl
+*.crt
+*.key
