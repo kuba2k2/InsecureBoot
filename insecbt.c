@@ -29,7 +29,7 @@
 EFI_GUID gEfiSecurityArchProtocolGuid  = EFI_SECURITY_ARCH_PROTOCOL_GUID;
 EFI_GUID gEfiSecurity2ArchProtocolGuid = EFI_SECURITY2_ARCH_PROTOCOL_GUID;
 
-BOOLEAN EFIAPI PrintIfError(EFI_STATUS Status, CONST CHAR16 *fmt, ...) {
+BOOLEAN PrintIfError(EFI_STATUS Status, CONST CHAR16 *fmt, ...) {
 	if (!EFI_ERROR(Status))
 		return FALSE;
 	Print(L"Error: %r at: ", Status);
@@ -41,7 +41,7 @@ BOOLEAN EFIAPI PrintIfError(EFI_STATUS Status, CONST CHAR16 *fmt, ...) {
 	return TRUE;
 }
 
-EFI_STATUS EFIAPI RebootToFwUi() {
+EFI_STATUS RebootToFwUi() {
 	EFI_STATUS Status;
 	UINT64 OsIndications = EFI_OS_INDICATIONS_BOOT_TO_FW_UI;
 
@@ -63,7 +63,7 @@ EFI_STATUS EFIAPI RebootToFwUi() {
 	return Status;
 }
 
-EFI_STATUS EFIAPI ClearProtocolInterface(EFI_GUID *Protocol) {
+EFI_STATUS ClearProtocolInterface(EFI_GUID *Protocol) {
 	EFI_STATUS Status;
 	EFI_HANDLE *Handles = NULL;
 	UINTN HandleCount	= 0;
@@ -102,7 +102,7 @@ Exit:
 	return Status;
 }
 
-EFI_STATUS EFIAPI efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable) {
+EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable) {
 	EFI_STATUS Status = EFI_SUCCESS;
 	InitializeLib(ImageHandle, SystemTable);
 
@@ -145,5 +145,8 @@ Exit:
 	DebugPrint(L"Finished with status %r, press any key\r\n", Status);
 	WaitForSingleEvent(ST->ConIn->WaitForKey, 0);
 #endif
+
+	Print(L"Exiting InsecureBoot...\r\n");
+
 	return EFI_UNSUPPORTED;
 }
